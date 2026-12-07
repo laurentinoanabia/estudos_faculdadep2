@@ -1,0 +1,907 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Guia P2 Estatística Econômica I</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: coluna única de leitura (~760px) sobre papel quadriculado, nav fixa no topo com as seções */
+:root{
+  --bg:#f5f7fa; --paper:#ffffff; --fg:#17202b; --muted:#5a6676; --line:#dbe2ea;
+  --grid:rgba(40,90,140,.06); --accent:#1f5fa8; --accent-soft:#e6eef8;
+  --ok:#1d7a4f; --ok-soft:#e5f4ec; --warn:#a2560c; --warn-soft:#fbefe1;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --paper:#161d26; --fg:#e3e9f0; --muted:#97a3b3; --line:#2a3542;
+  --grid:rgba(120,170,230,.05); --accent:#7fb2ee; --accent-soft:#1b2a3d;
+  --ok:#6fd0a0; --ok-soft:#15291f; --warn:#f0a95c; --warn-soft:#2e2013; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --paper:#161d26; --fg:#e3e9f0; --muted:#97a3b3; --line:#2a3542;
+  --grid:rgba(120,170,230,.05); --accent:#7fb2ee; --accent-soft:#1b2a3d;
+  --ok:#6fd0a0; --ok-soft:#15291f; --warn:#f0a95c; --warn-soft:#2e2013; color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:900px;margin:0 auto;display:flex;gap:.25rem;overflow-x:auto;
+  padding-block:.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.top a{flex:none;font-size:.85rem;font-weight:500;color:var(--muted);text-decoration:none;padding:.3rem .65rem;border-radius:6px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+main{max-width:800px;margin:0 auto;padding-block:2rem 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{display:grid;gap:.6rem;margin-bottom:2.5rem}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:1.55rem;margin:3rem 0 1rem;padding-top:.5rem;text-wrap:balance;scroll-margin-top:4rem}
+h3{font-family:var(--f-display);font-size:1.15rem;margin:1.8rem 0 .5rem}
+p{margin:.5rem 0}
+.lead{color:var(--muted);max-width:62ch}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin-top:1rem}
+.plan div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem}
+.plan b{display:block;font-family:var(--f-display)}
+.plan span{font-size:.85rem;color:var(--muted)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+.tip{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.trap{background:var(--warn-soft);border-left:3px solid var(--warn);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.trap b{color:var(--warn)}
+.scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{font-family:var(--f-display);font-weight:600;background:var(--accent-soft)}
+td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:.9em}
+ul,ol{padding-left:1.3rem;margin:.5rem 0}
+li{margin:.25rem 0}
+/* exercícios */
+.ex{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+.ex .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex h4{font-family:var(--f-display);font-size:1.05rem;margin:.2rem 0 .5rem}
+details{margin-top:.75rem;border-top:1px dashed var(--line);padding-top:.6rem}
+summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none;display:inline-flex;align-items:center;gap:.4rem}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--f-mono);display:inline-block;width:1.1rem;height:1.1rem;line-height:1.05rem;text-align:center;border:1px solid var(--accent);border-radius:4px;font-size:.8rem}
+details[open] summary::before{content:"−"}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.sol{margin-top:.5rem}
+.ans{display:inline-block;background:var(--ok-soft);color:var(--ok);font-weight:600;padding:.05rem .5rem;border-radius:5px;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+button{font:inherit;font-size:.88rem;font-weight:500;background:var(--paper);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:.4rem .8rem;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.math-block{overflow-x:auto;padding:.2rem 0}
+math{font-size:1.05em}
+.howto{font-size:.9rem;color:var(--muted);margin:.5rem 0 1rem}
+.enun{border-left:3px solid var(--line);padding:.2rem 0 .2rem .9rem;margin:.4rem 0 .8rem;font-size:.95rem}
+.enun ol,.enun ul{margin:.3rem 0;padding-left:1.3rem}
+.enun p{margin:.3rem 0}
+.lbl{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:.05rem .4rem;border-radius:4px;margin-right:.35rem;vertical-align:.1em}
+.sol h5{font-family:var(--f-display);font-size:1rem;margin:1.2rem 0 .4rem}
+ol.passos{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.55rem;counter-reset:passo}
+ol.passos>li{counter-increment:passo;position:relative;padding-left:2rem;margin:0}
+ol.passos>li::before{content:counter(passo);position:absolute;left:0;top:.1rem;width:1.4rem;height:1.4rem;border-radius:50%;border:1px solid var(--line);font-family:var(--f-mono);font-size:.75rem;display:grid;place-items:center;color:var(--muted)}
+.formula{background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:.3rem .9rem;margin:.35rem 0;overflow-x:auto}
+.formula p{font-size:.9rem;color:var(--muted);margin:.1rem 0 .3rem}
+table.calc td{white-space:nowrap}
+tr.sum td{background:var(--ok-soft)}
+.ans{margin:.1rem .15rem .1rem 0}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+
+<nav class="top" aria-label="Seções"><div class="in">
+  <a href="#mapa">Qual distribuição?</a>
+  <a href="#conceitos">Conceitos</a>
+  <a href="#formulas">Formulário</a>
+  <a href="#lista">Lista 3 resolvida</a>
+  <a href="#prova">Prova anterior</a>
+  <a href="#extras">Exercícios extras</a>
+  <a href="#armadilhas">Armadilhas</a>
+  <a href="#tabelas">Valores úteis</a>
+</div></nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Estatística Econômica I · Prof. Adriano Paixão · P2</div>
+  <h1>Guia de estudos: variáveis aleatórias, esperança e distribuições</h1>
+  <p class="lead">Tudo que está nas 4 aulas (FP/FDA, esperança e variância, discretas, contínuas) e na Lista 3, com a lista inteira resolvida passo a passo e 12 exercícios novos no mesmo estilo.</p>
+  <div class="plan">
+    <div><b>1. Leia o mapa</b><span>Saber qual distribuição usar é metade da questão.</span></div>
+    <div><b>2. Decore o formulário</b><span>E(X) e Var(X) de cada distribuição.</span></div>
+    <div><b>3. Refaça a Lista 3</b><span>Tente sozinho(a), depois abra a solução.</span></div>
+    <div><b>4. Faça os extras</b><span>Simulado com gabarito escondido.</span></div>
+  </div>
+</header>
+
+<!-- ============ MAPA ============ -->
+<h2 id="mapa">Como identificar a distribuição</h2>
+<div class="scroll"><table>
+<tr><th>O enunciado fala de…</th><th>Distribuição</th><th>Pistas no texto</th></tr>
+<tr><td>Uma tabela de valores com probabilidades</td><td><b>Discreta genérica</b></td><td>“distribuição dada por”, tabela <span class="mono">x | P(X=x)</span></td></tr>
+<tr><td>Valores inteiros 1, …, k todos com a mesma chance</td><td><b>Uniforme discreta</b> \(U\{1,\dots,k\}\)</td><td>“sorteia um número de 1 a 10”, dado honesto</td></tr>
+<tr><td><b>Uma única</b> tentativa, sim/não</td><td><b>Bernoulli</b>(p)</td><td>“um único solicitante”, “X = 1 se…, 0 caso contrário”</td></tr>
+<tr><td><b>n tentativas independentes</b>, conta sucessos</td><td><b>Binomial</b>(n, p)</td><td>“6 visitas”, “amostra de 20 peças”, p constante</td></tr>
+<tr><td>Contagem de ocorrências <b>num intervalo</b> de tempo/espaço</td><td><b>Poisson</b>(λ)</td><td>“em média λ por hora/dia/m²”, sem n fixo</td></tr>
+<tr><td>Valor contínuo, todos os pontos de [α, β] igualmente prováveis</td><td><b>Uniforme contínua</b> \(U(\alpha,\beta)\)</td><td>“varia uniformemente entre 15 e 45 minutos”</td></tr>
+<tr><td>Valor contínuo em forma de sino, com média e desvio</td><td><b>Normal</b> \(N(\mu,\sigma^2)\)</td><td>“distribui-se normalmente”, tabela Z, regra 68–95–99,7</td></tr>
+</table></div>
+<div class="tip"><b>Atalho:</b> tem <i>n</i> fixo de tentativas? Binomial. Tem só uma “taxa média por intervalo”? Poisson. Uma tentativa só? Bernoulli.</div>
+
+<!-- ============ CONCEITOS ============ -->
+<h2 id="conceitos">Conceitos essenciais</h2>
+
+<h3>Variável aleatória</h3>
+<p>Função que associa um número a cada resultado de um experimento aleatório.</p>
+<ul>
+  <li><b>Discreta:</b> valores contáveis (nº de clientes, nº de defeitos). Usa <b>função de probabilidade</b> \(p(x)=P(X=x)\), com \(0\le p(x)\le1\) e \(\sum p(x)=1\).</li>
+  <li><b>Contínua:</b> qualquer valor num intervalo (tempo, renda, preço). Usa <b>função densidade</b> \(f(x)\); probabilidade = <b>área</b> sob a curva. Área total = 1.</li>
+</ul>
+<div class="trap"><b>Cai muito:</b> em variável contínua, \(P(X=x)=0\) para qualquer valor exato. Por isso \(P(X\le a)=P(X<a)\) no caso contínuo (no discreto <i>não</i>!).</div>
+
+<h3>Função de distribuição acumulada (FDA)</h3>
+<div class="math-block">\[F(x)=P(X\le x)\]</div>
+<ul>
+  <li>Discreta: soma das probabilidades até x, \(F(x)=\sum_{x_i\le x}p(x_i)\). Gráfico em <b>escada</b>.</li>
+  <li>Contínua: área sob \(f\) até x. Gráfico é uma <b>curva contínua</b>.</li>
+  <li>Intervalos: \(P(a< X\le b)=F(b)-F(a)\). Complemento: \(P(X>a)=1-F(a)\).</li>
+</ul>
+
+<h3>Esperança (valor esperado)</h3>
+<p>Média teórica de longo prazo, uma <b>média ponderada pelas probabilidades</b>. Não precisa ser um valor possível (dado: E = 3,5).</p>
+<div class="math-block">\[E(X)=\sum x_i\,p(x_i)\qquad\text{ou}\qquad E(X)=\int_a^b x\,f(x)\,dx\]</div>
+
+<h3>Variância e desvio-padrão</h3>
+<p>Medem a dispersão em torno da média. Em economia: <b>esperança = retorno esperado</b>, <b>variância/DP = risco</b>.</p>
+<div class="math-block">\[Var(X)=E\big[(X-E(X))^2\big]=E(X^2)-[E(X)]^2\qquad DP(X)=\sqrt{Var(X)}\]</div>
+<p>A variância fica na unidade ao quadrado (R$²); o DP volta à unidade original (R$).</p>
+
+<h3>Propriedades lineares (sempre cai!)</h3>
+<div class="box">
+<div class="math-block">\[E(aX+b)=a\,E(X)+b\qquad\qquad Var(aX+b)=a^2\,Var(X)\qquad\qquad DP(aX+b)=|a|\,DP(X)\]</div>
+<p>A constante <b>b só desloca</b> e não muda a dispersão. A constante <b>a</b> muda a escala e entra <b>ao quadrado</b> na variância.</p>
+</div>
+
+<h3>Momentos</h3>
+<ul>
+  <li><b>Momento de ordem r em relação à origem:</b> \(E(X^r)\). O 1º é a média; o 2º, \(E(X^2)\), é usado para calcular a variância.</li>
+  <li><b>Momento central de ordem r:</b> \(E[(X-E(X))^r]\). Mede afastamentos em relação à média. O de 2ª ordem <b>é</b> a variância. Os de ordem maior descrevem a forma (3ª: assimetria; 4ª: caudas/achatamento).</li>
+</ul>
+
+<!-- ============ FORMULÁRIO ============ -->
+<h2 id="formulas">Formulário das distribuições</h2>
+<div class="scroll"><table>
+<tr><th>Distribuição</th><th>P(X = x) ou f(x)</th><th class="num">E(X)</th><th class="num">Var(X)</th></tr>
+<tr><td>Uniforme discreta \(U\{1..k\}\)</td><td>\(\frac1k\), x = 1, …, k</td><td class="num">\(\frac{k+1}{2}\)</td><td class="num">\(\frac{k^2-1}{12}\)</td></tr>
+<tr><td>Bernoulli(p)</td><td>\(p^x(1-p)^{1-x}\), x ∈ {0,1}</td><td class="num">\(p\)</td><td class="num">\(p(1-p)\)</td></tr>
+<tr><td>Binomial(n, p)</td><td>\(\binom{n}{x}p^x(1-p)^{n-x}\)</td><td class="num">\(np\)</td><td class="num">\(np(1-p)\)</td></tr>
+<tr><td>Poisson(λ)</td><td>\(\dfrac{e^{-\lambda}\lambda^x}{x!}\)</td><td class="num">\(\lambda\)</td><td class="num">\(\lambda\)</td></tr>
+<tr><td>Uniforme contínua \(U(\alpha,\beta)\)</td><td>\(\frac{1}{\beta-\alpha}\) em [α, β]</td><td class="num">\(\frac{\alpha+\beta}{2}\)</td><td class="num">\(\frac{(\beta-\alpha)^2}{12}\)</td></tr>
+<tr><td>Normal \(N(\mu,\sigma^2)\)</td><td>sino; use \(Z=\frac{X-\mu}{\sigma}\)</td><td class="num">\(\mu\)</td><td class="num">\(\sigma^2\)</td></tr>
+</table></div>
+<div class="box">
+<p><b>Uniforme contínua:</b> \(P(c\le X\le d)=\dfrac{d-c}{\beta-\alpha}\) (tamanho do pedaço ÷ tamanho total). FDA: \(F(x)=\dfrac{x-\alpha}{\beta-\alpha}\).</p>
+<p><b>Combinação:</b> \(\binom{n}{x}=\dfrac{n!}{x!(n-x)!}\). Exemplos: \(\binom52=10,\ \binom62=15,\ \binom83=56,\ \binom{20}{2}=190\).</p>
+<p><b>Normal, regra empírica:</b> \(\mu\pm\sigma\approx68\%\), \(\mu\pm2\sigma\approx95\%\), \(\mu\pm3\sigma\approx99{,}7\%\).</p>
+<p><b>Normal, simetria:</b> \(P(Z\le -a)=1-P(Z\le a)\) e \(P(Z>a)=1-P(Z\le a)\).</p>
+<p><b>Uniforme discreta (aula):</b> \(E(X)=\frac1k\sum x_i\) e \(Var(X)=\frac1k\sum x_i^2-\big(\frac1k\sum x_i\big)^2\). Para 1..k essas fórmulas dão \(\frac{k+1}{2}\) e \(\frac{k^2-1}{12}\).</p>
+</div>
+
+<!-- ============ LISTA 3 ============ -->
+<h2 id="lista">Lista 3 resolvida</h2>
+<p class="lead">Cada item mostra os dados, a fórmula usada, a substituição e uma conta por linha. Tente antes de abrir.</p>
+<div class="toolbar">
+  <button type="button" id="openList">Abrir todas as soluções da lista</button>
+  <button type="button" id="closeList">Fechar todas</button>
+</div>
+
+<div id="lista-qs">
+
+<div class="howto"><b>Como cada solução está organizada:</b> <span class="lbl">Dados</span> o que o enunciado dá · <span class="lbl">Fórmula</span> qual fórmula usar · <span class="lbl">Substituindo</span> trocar as letras pelos números · <span class="lbl">Contas</span> uma operação por linha · <span class="lbl">Resposta</span> e o que ela significa.</div>
+
+<!-- Q1 -->
+<div class="ex"><div class="tag">Parte I · Questão 1 · Discreta e transformação linear</div>
+<h4>Retorno da carteira: X ∈ {−2, 0, 3, 5} com P = 0,15; 0,25; 0,40; 0,20</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+
+<h5>(a) Valor esperado E(X)</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> Os valores x e suas probabilidades estão na tabela do enunciado. Antes de tudo, confira que as probabilidades somam 1: 0,15 + 0,25 + 0,40 + 0,20 = 1 ✓</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\sum x\cdot P(X=x)\]<p>Em palavras: multiplique cada valor pela sua probabilidade e some tudo.</p></div></li>
+<li><span class="lbl">Contas</span> Monte uma tabela; ela já serve para o item (b):
+<div class="scroll"><table class="calc">
+<tr><th class="num">x</th><th class="num">P(X = x)</th><th class="num">x · P</th><th class="num">x²</th><th class="num">x² · P</th></tr>
+<tr><td class="num">−2</td><td class="num">0,15</td><td class="num">−2 × 0,15 = −0,30</td><td class="num">4</td><td class="num">4 × 0,15 = 0,60</td></tr>
+<tr><td class="num">0</td><td class="num">0,25</td><td class="num">0 × 0,25 = 0</td><td class="num">0</td><td class="num">0 × 0,25 = 0</td></tr>
+<tr><td class="num">3</td><td class="num">0,40</td><td class="num">3 × 0,40 = 1,20</td><td class="num">9</td><td class="num">9 × 0,40 = 3,60</td></tr>
+<tr><td class="num">5</td><td class="num">0,20</td><td class="num">5 × 0,20 = 1,00</td><td class="num">25</td><td class="num">25 × 0,20 = 5,00</td></tr>
+<tr class="sum"><td class="num">Soma</td><td class="num">1,00</td><td class="num"><b>1,90</b></td><td class="num"></td><td class="num"><b>9,20</b></td></tr>
+</table></div>
+A soma da coluna x · P é a esperança: −0,30 + 0 + 1,20 + 1,00 = 1,90.</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 1,9 mil reais</span><br>Interpretação: se a carteira fosse observada por muitos dias, o retorno <i>médio</i> seria R$ 1.900 por dia. Num dia específico o retorno será −2, 0, 3 ou 5 mil; o 1,9 é a média de longo prazo, não um valor que acontece.</li>
+</ol>
+
+<h5>(b) Segundo momento E(X²), variância e desvio-padrão</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X^2)=\sum x^2\cdot P(X=x)\]<p>Mesma ideia da esperança, mas com cada valor <b>ao quadrado</b>.</p></div></li>
+<li><span class="lbl">Contas</span> É a última coluna da tabela: 0,60 + 0 + 3,60 + 5,00 = <b>9,20</b></li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[Var(X)=E(X^2)-[E(X)]^2\]<p>“Média dos quadrados” menos “quadrado da média”.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(Var(X)=9{,}2-(1{,}9)^2\)</li>
+<li><span class="lbl">Contas</span> \((1{,}9)^2=1{,}9\times1{,}9=3{,}61\) <br> \(Var(X)=9{,}2-3{,}61=5{,}59\)</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[DP(X)=\sqrt{Var(X)}\]</div></li>
+<li><span class="lbl">Contas</span> \(DP(X)=\sqrt{5{,}59}\approx2{,}364\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X²) = 9,2</span> <span class="ans">Var(X) = 5,59 (mil R$)²</span> <span class="ans">DP(X) ≈ 2,36 mil reais</span><br>O DP diz que o retorno costuma se afastar cerca de R$ 2.360 da média: é a medida de risco da carteira.</li>
+</ol>
+
+<h5>(c) Retorno ajustado Y = 2X − 0,5</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> Y está no formato <b>aX + b</b>, com <b>a = 2</b> (alavancagem) e <b>b = −0,5</b> (taxa). Do item anterior: E(X) = 1,9 e Var(X) = 5,59.</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(aX+b)=a\cdot E(X)+b\]</div></li>
+<li><span class="lbl">Substituindo</span> \(E(Y)=2\cdot1{,}9+(-0{,}5)\)</li>
+<li><span class="lbl">Contas</span> \(2\cdot1{,}9=3{,}8\) <br> \(3{,}8-0{,}5=3{,}3\)</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[Var(aX+b)=a^2\cdot Var(X)\]<p>O <b>b some</b>: somar ou tirar uma constante só desloca todos os valores, não muda o quanto eles se espalham. O <b>a vai ao quadrado</b>.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(Var(Y)=2^2\cdot5{,}59\)</li>
+<li><span class="lbl">Contas</span> \(2^2=4\) <br> \(4\cdot5{,}59=22{,}36\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(Y) = 3,3 mil reais</span> <span class="ans">Var(Y) = 22,36</span><br>A alavancagem dobra o retorno esperado (menos a taxa), mas multiplica a variância por 4 (o DP dobra: \(\sqrt{22{,}36}\approx4{,}73\)). Mais retorno, mais risco.</li>
+</ol>
+</div></details></div>
+
+<!-- Q2 -->
+<div class="ex"><div class="tag">Parte I · Questão 2 · Conceitual</div>
+<h4>Diferença entre E(X), E(Xʳ) e E[(X − E(X))ʳ]; papel do desvio-padrão</h4>
+<details><summary>Resposta modelo</summary><div class="sol">
+<div class="scroll"><table>
+<tr><th>Medida</th><th>Fórmula (discreta)</th><th>O que mede</th><th>Leitura econômica</th></tr>
+<tr><td><b>Esperança</b> E(X)</td><td>\(\sum x\,p(x)\)</td><td>O centro da distribuição: média ponderada pelas probabilidades</td><td>Retorno esperado de longo prazo</td></tr>
+<tr><td><b>Momento de ordem r em relação à origem</b> E(Xʳ)</td><td>\(\sum x^r\,p(x)\)</td><td>Média das potências dos valores, medidas a partir do zero. r = 1 é a média; r = 2 é E(X²)</td><td>Sozinho não tem leitura direta; E(X²) é a peça para calcular a variância</td></tr>
+<tr><td><b>Momento central de ordem r</b> E[(X − E(X))ʳ]</td><td>\(\sum (x-\mu)^r\,p(x)\)</td><td>Afastamentos <b>em relação à média</b>. r = 2 é a variância; r = 3 e 4 descrevem assimetria e caudas</td><td>Dispersão e forma dos resultados possíveis</td></tr>
+</table></div>
+<p><b>Papel do desvio-padrão:</b> \(DP=\sqrt{Var}\) volta para a unidade da variável (R$). É a medida de <b>risco</b>: dois investimentos podem ter o mesmo retorno esperado e DPs bem diferentes. O de maior DP tem resultados mais espalhados, ou seja, mais chance de ficar longe da média, inclusive com perdas.</p>
+</div></details></div>
+
+<!-- Q3 -->
+<div class="ex"><div class="tag">Parte II · Questão 3 · Uniforme discreta</div>
+<h4>Sorteio X ~ U{1, …, 10}</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<h5>(a) Função de probabilidade e F(4)</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> X assume os valores 1, 2, …, 10, todos com a mesma chance. Número de valores: <b>k = 10</b>.</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(X=x)=\frac{1}{k},\quad x=1,2,\dots,k\]</div></li>
+<li><span class="lbl">Substituindo</span> \(P(X=x)=\frac{1}{10}=0{,}1\) para x = 1, 2, …, 10 (e 0 para qualquer outro valor).</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[F(x)=P(X\le x)=\text{soma das probabilidades até } x\]</div></li>
+<li><span class="lbl">Contas</span> \(F(4)=P(1)+P(2)+P(3)+P(4)=0{,}1+0{,}1+0{,}1+0{,}1=0{,}4\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X = x) = 1/10</span> <span class="ans">F(4) = 0,4</span> (40% de chance de sortear um lote de 1 a 4)</li>
+</ol>
+<h5>(b) Esperança e variância</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\frac{1}{k}\sum x_i\]<p>Como todos têm a mesma probabilidade, a esperança é a média simples dos valores.</p></div></li>
+<li><span class="lbl">Contas</span> \(1+2+3+\dots+10=55\) <br> \(E(X)=\frac{55}{10}=5{,}5\)</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[Var(X)=\frac{1}{k}\sum x_i^2-\Big(\frac{1}{k}\sum x_i\Big)^2\]<p>É o mesmo “E(X²) − [E(X)]²” de sempre.</p></div></li>
+<li><span class="lbl">Contas</span> Soma dos quadrados: 1 + 4 + 9 + 16 + 25 + 36 + 49 + 64 + 81 + 100 = 385 <br> \(E(X^2)=\frac{385}{10}=38{,}5\) <br> \([E(X)]^2=5{,}5^2=30{,}25\) <br> \(Var(X)=38{,}5-30{,}25=8{,}25\)</li>
+<li><span class="lbl">Conferência</span> Atalho para 1..k: \(E=\frac{k+1}{2}=\frac{11}{2}=5{,}5\) e \(Var=\frac{k^2-1}{12}=\frac{99}{12}=8{,}25\) ✓</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 5,5</span> <span class="ans">Var(X) = 8,25</span></li>
+</ol>
+</div></details></div>
+
+<!-- Q4 -->
+<div class="ex"><div class="tag">Parte II · Questão 4 · Bernoulli</div>
+<h4>Inadimplência de um único solicitante, p = 0,18</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<ol class="passos">
+<li><span class="lbl">Dados</span> <b>Um único</b> solicitante e só dois resultados (inadimplente ou não). Sucesso = inadimplência, então <b>p = 0,18</b> e 1 − p = 0,82.</li>
+<li><span class="lbl">Identificar</span> Uma tentativa, dois resultados → <b>Bernoulli(p = 0,18)</b>.</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(X=x)=p^x(1-p)^{1-x},\quad x\in\{0,1\}\]</div></li>
+<li><span class="lbl">Substituindo</span> \(P(X=x)=0{,}18^x\cdot0{,}82^{1-x}\)</li>
+<li><span class="lbl">Contas</span> x = 1: \(0{,}18^1\cdot0{,}82^0=0{,}18\cdot1=0{,}18\) <br> x = 0: \(0{,}18^0\cdot0{,}82^1=1\cdot0{,}82=0{,}82\)</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=p\qquad Var(X)=p(1-p)\]</div></li>
+<li><span class="lbl">Contas</span> \(E(X)=0{,}18\) <br> \(Var(X)=0{,}18\times0{,}82=0{,}1476\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">Bernoulli(0,18)</span> <span class="ans">E(X) = 0,18</span> <span class="ans">Var(X) = 0,1476</span></li>
+</ol>
+</div></details></div>
+
+<!-- Q5 -->
+<div class="ex"><div class="tag">Parte II · Questão 5 · Binomial</div>
+<h4>6 visitas, p = 0,30 de fechar contrato</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<ol class="passos">
+<li><span class="lbl">Dados</span> Número fixo de tentativas <b>n = 6</b>, independentes, cada uma com <b>p = 0,3</b> de sucesso (1 − p = 0,7). X conta os sucessos → <b>Binomial(6; 0,3)</b>.</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(X=x)=\binom{n}{x}\,p^x\,(1-p)^{n-x}\qquad \binom{n}{x}=\frac{n!}{x!\,(n-x)!}\]<p>\(\binom{n}{x}\) conta de quantas formas os x sucessos podem aparecer entre as n tentativas.</p></div></li>
+</ol>
+<h5>(a) Exatamente 2 contratos: P(X = 2)</h5>
+<ol class="passos">
+<li><span class="lbl">Substituindo</span> \(P(X=2)=\binom{6}{2}(0{,}3)^2(0{,}7)^{4}\) &nbsp;(n − x = 6 − 2 = 4)</li>
+<li><span class="lbl">Contas</span> \(\binom62=\frac{6!}{2!\,4!}=\frac{6\times5}{2\times1}=15\) <br> \((0{,}3)^2=0{,}09\) <br> \((0{,}7)^4=0{,}7\times0{,}7\times0{,}7\times0{,}7=0{,}2401\) <br> \(15\times0{,}09=1{,}35\) <br> \(1{,}35\times0{,}2401=0{,}3241\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X = 2) ≈ 0,3241 (32,41%)</span></li>
+</ol>
+<h5>(b) No máximo 1 contrato: P(X ≤ 1)</h5>
+<ol class="passos">
+<li><span class="lbl">Ideia</span> “No máximo 1” = 0 <b>ou</b> 1 contrato. Então \(P(X\le1)=P(X=0)+P(X=1)\).</li>
+<li><span class="lbl">Contas</span> x = 0: \(\binom60(0{,}3)^0(0{,}7)^6=1\times1\times0{,}117649=0{,}117649\)</li>
+<li><span class="lbl">Contas</span> x = 1: \(\binom61(0{,}3)^1(0{,}7)^5=6\times0{,}3\times0{,}16807=1{,}8\times0{,}16807=0{,}302526\)</li>
+<li><span class="lbl">Somando</span> \(0{,}117649+0{,}302526=0{,}420175\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X ≤ 1) ≈ 0,4202 (42,02%)</span></li>
+</ol>
+<h5>(c) Média e desvio-padrão</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=np\qquad Var(X)=np(1-p)\qquad DP=\sqrt{Var(X)}\]</div></li>
+<li><span class="lbl">Contas</span> \(E(X)=6\times0{,}3=1{,}8\) <br> \(Var(X)=6\times0{,}3\times0{,}7=1{,}26\) <br> \(DP=\sqrt{1{,}26}\approx1{,}12\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 1,8 contrato</span> <span class="ans">DP ≈ 1,12 contrato</span><br>Em média a equipe fecha 1,8 contrato por semana, com variação típica de cerca de 1 contrato para mais ou para menos.</li>
+</ol>
+</div></details></div>
+
+<!-- Q6 -->
+<div class="ex"><div class="tag">Parte II · Questão 6 · Poisson</div>
+<h4>λ = 5 chamados urgentes por hora, e⁻⁵ ≈ 0,00674</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<ol class="passos">
+<li><span class="lbl">Dados</span> Conta ocorrências num intervalo (por hora), com média <b>λ = 5</b>. Não há número fixo de tentativas → <b>Poisson(5)</b>.</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(X=x)=\frac{e^{-\lambda}\,\lambda^x}{x!}\]<p>Lembre: \(0!=1\), \(1!=1\), \(2!=2\), \(3!=3\times2\times1=6\), e qualquer número elevado a 0 é 1.</p></div></li>
+</ol>
+<h5>(a) Exatamente 3 chamados: P(X = 3)</h5>
+<ol class="passos">
+<li><span class="lbl">Substituindo</span> \(P(X=3)=\dfrac{e^{-5}\cdot5^3}{3!}\)</li>
+<li><span class="lbl">Contas</span> \(5^3=125\) <br> \(3!=6\) <br> \(e^{-5}\cdot125=0{,}00674\times125=0{,}8425\) <br> \(0{,}8425\div6=0{,}1404\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X = 3) ≈ 0,1404 (14,04%)</span></li>
+</ol>
+<h5>(b) Pelo menos 2 chamados: P(X ≥ 2)</h5>
+<ol class="passos">
+<li><span class="lbl">Ideia</span> “Pelo menos 2” é 2, 3, 4, … até o infinito: impossível somar tudo. Use o <b>complemento</b>: \(P(X\ge2)=1-[P(X=0)+P(X=1)]\).</li>
+<li><span class="lbl">Contas</span> x = 0: \(\frac{e^{-5}\cdot5^0}{0!}=\frac{0{,}00674\times1}{1}=0{,}00674\)</li>
+<li><span class="lbl">Contas</span> x = 1: \(\frac{e^{-5}\cdot5^1}{1!}=\frac{0{,}00674\times5}{1}=0{,}0337\)</li>
+<li><span class="lbl">Somando</span> \(0{,}00674+0{,}0337=0{,}04044\) <br> \(1-0{,}04044=0{,}95956\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X ≥ 2) ≈ 0,9596 (95,96%)</span></li>
+</ol>
+<h5>(c) Esperança e variância</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\lambda\qquad Var(X)=\lambda\]<p>Na Poisson, média e variância são iguais.</p></div></li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 5</span> <span class="ans">Var(X) = 5</span></li>
+</ol>
+</div></details></div>
+
+<!-- Q7 -->
+<div class="ex"><div class="tag">Parte III · Questão 7 · Uniforme contínua</div>
+<h4>Espera X ~ U(15, 45) minutos</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<ol class="passos">
+<li><span class="lbl">Dados</span> Limite inferior <b>α = 15</b>, limite superior <b>β = 45</b>. Tamanho do intervalo: β − α = 30.</li>
+</ol>
+<h5>(a) Densidade e P(X = 25)</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[f(x)=\frac{1}{\beta-\alpha}\ \text{ para } \alpha\le x\le\beta,\quad 0 \text{ fora}\]</div></li>
+<li><span class="lbl">Substituindo</span> \(f(x)=\frac{1}{45-15}=\frac{1}{30}\) para 15 ≤ x ≤ 45, e 0 fora desse intervalo.</li>
+<li><span class="lbl">P(X = 25)</span> Em variável contínua, probabilidade é <b>área</b>. Um ponto tem largura zero, então a área é zero.</li>
+<li><span class="lbl">Resposta</span> <span class="ans">f(x) = 1/30</span> <span class="ans">P(X = 25) = 0</span></li>
+</ol>
+<h5>(b) Média, variância e desvio-padrão</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\frac{\alpha+\beta}{2}\qquad Var(X)=\frac{(\beta-\alpha)^2}{12}\qquad \sigma=\sqrt{Var(X)}\]</div></li>
+<li><span class="lbl">Contas</span> \(E(X)=\frac{15+45}{2}=\frac{60}{2}=30\)</li>
+<li><span class="lbl">Contas</span> \(Var(X)=\frac{(45-15)^2}{12}=\frac{30^2}{12}=\frac{900}{12}=75\)</li>
+<li><span class="lbl">Contas</span> \(\sigma=\sqrt{75}\approx8{,}66\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 30 min</span> <span class="ans">Var(X) = 75 min²</span> <span class="ans">σ ≈ 8,66 min</span></li>
+</ol>
+<h5>(c) P(20 ≤ X ≤ 32)</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(c\le X\le d)=\frac{d-c}{\beta-\alpha}\]<p>Tamanho do pedaço pedido ÷ tamanho do intervalo todo (é a área de um retângulo).</p></div></li>
+<li><span class="lbl">Substituindo</span> c = 20, d = 32: \(P=\frac{32-20}{45-15}\)</li>
+<li><span class="lbl">Contas</span> \(\frac{12}{30}=0{,}4\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(20 ≤ X ≤ 32) = 0,4 (40%)</span></li>
+</ol>
+</div></details></div>
+
+<!-- Q8 -->
+<div class="ex"><div class="tag">Parte III · Questão 8 · Normal e regra empírica</div>
+<h4>Faturamento X ~ N(12000, 1500²)</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<ol class="passos">
+<li><span class="lbl">Dados</span> Em N(μ, σ²): <b>μ = 12.000</b> e <b>σ = 1.500</b>. Atenção: o 1500² do enunciado é a variância; o desvio-padrão é 1500.</li>
+</ol>
+<h5>(a) Intervalo com ~95% das lojas</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(\mu-2\sigma\le X\le\mu+2\sigma)\approx95\%\]<p>Regra empírica: 1σ → 68%, 2σ → 95%, 3σ → 99,7%.</p></div></li>
+<li><span class="lbl">Contas</span> \(2\sigma=2\times1500=3000\) <br> \(\mu-2\sigma=12000-3000=9000\) <br> \(\mu+2\sigma=12000+3000=15000\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">R$ 9.000 a R$ 15.000</span></li>
+</ol>
+<h5>(b) Padronizar R$ 14.250</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[Z=\frac{X-\mu}{\sigma}\]<p>Z diz quantos desvios-padrão o valor está acima (Z positivo) ou abaixo (Z negativo) da média.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(Z=\frac{14250-12000}{1500}\)</li>
+<li><span class="lbl">Contas</span> \(14250-12000=2250\) <br> \(2250\div1500=1{,}5\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">Z = 1,5</span>: a loja fatura 1,5 desvio-padrão acima da média do centro comercial.</li>
+</ol>
+<h5>(c) P(X &gt; 14.250)</h5>
+<ol class="passos">
+<li><span class="lbl">Ideia</span> Pelo item (b), X = 14.250 corresponde a Z = 1,5. Então \(P(X>14250)=P(Z>1{,}5)\).</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(Z>z)=1-P(Z\le z)\]<p>A tabela dá a área <b>à esquerda</b> (≤). Para “maior que”, faça 1 menos a tabela.</p></div></li>
+<li><span class="lbl">Contas</span> \(1-0{,}9332=0{,}0668\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X &gt; 14.250) ≈ 0,0668 (6,68%)</span></li>
+</ol>
+</div></details></div>
+
+<!-- Q9 -->
+<div class="ex"><div class="tag">Parte III · Questão 9 · Padronização e comparação</div>
+<h4>Linha A ~ N(500, 40²), Linha B ~ N(620, 50²)</h4>
+<details><summary>Solução passo a passo</summary><div class="sol">
+<ol class="passos">
+<li><span class="lbl">Dados</span> Linha A: μ = 500, σ = 40. Linha B: μ = 620, σ = 50.</li>
+</ol>
+<h5>(a) Quem teve melhor desempenho relativo?</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[Z=\frac{X-\mu}{\sigma}\]<p>As linhas têm médias e desvios diferentes, então não dá para comparar 560 com 685 direto. O Z coloca as duas na mesma escala.</p></div></li>
+<li><span class="lbl">Linha A</span> \(Z_A=\frac{560-500}{40}=\frac{60}{40}=1{,}5\)</li>
+<li><span class="lbl">Linha B</span> \(Z_B=\frac{685-620}{50}=\frac{65}{50}=1{,}3\)</li>
+<li><span class="lbl">Comparar</span> 1,5 &gt; 1,3.</li>
+<li><span class="lbl">Resposta</span> <span class="ans">Linha A</span> teve melhor desempenho relativo: ficou 1,5 DP acima da sua média, contra 1,3 DP da Linha B (mesmo produzindo menos em números absolutos).</li>
+</ol>
+<h5>(b) P(460 ≤ X_A ≤ 540)</h5>
+<ol class="passos">
+<li><span class="lbl">Padronizar</span> Limite de baixo: \(Z_1=\frac{460-500}{40}=\frac{-40}{40}=-1\) <br> Limite de cima: \(Z_2=\frac{540-500}{40}=\frac{40}{40}=1\)</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(z_1\le Z\le z_2)=P(Z\le z_2)-P(Z\le z_1)\]<p>Área até o limite de cima menos a área até o limite de baixo.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(P(-1\le Z\le1)=P(Z\le1)-P(Z\le-1)\)</li>
+<li><span class="lbl">Contas</span> \(0{,}8413-0{,}1587=0{,}6826\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">≈ 0,6826 (68,26%)</span>: é o “68%” da regra empírica, pois o intervalo é μ ± 1σ.</li>
+</ol>
+</div></details></div>
+</div>
+
+
+<!-- ============ PROVA ANTERIOR ============ -->
+<h2 id="prova">Prova anterior resolvida (Unidade II)</h2>
+<p class="lead">A avaliação da Unidade II do semestre passado, com o enunciado completo de cada questão e a resolução no mesmo formato da lista. Dá para fazer como simulado: leia o enunciado, resolva no papel e só depois abra a solução. Os quadros vermelhos mostram onde a prova corrigida perdeu pontos.</p>
+<div class="box"><b>Instruções da prova original:</b> leia atentamente cada questão antes de responder. Justifique suas respostas sempre que necessário. Total: 10 pontos (Q1 2,0 · Q2 2,0 · Q3 1,0 · Q4 1,0 · Q5 1,0 · Q6 1,0 · Q7 2,0).</div>
+<div class="toolbar">
+  <button type="button" id="openProva">Abrir todas as soluções da prova</button>
+  <button type="button" id="closeProva">Fechar todas</button>
+</div>
+
+<div id="prova-qs">
+
+<div class="trap"><b>Lição geral da correção:</b> a nota caiu muito por <b>falta de conta escrita</b> (“como você chegou a esses resultados?”, “o cálculo deve estar na prova”, “cadê os cálculos?”). Sempre escreva: fórmula → substituição → resultado. Resposta certa sem conta vale pouco.</div>
+
+<!-- P1 -->
+<div class="ex"><div class="tag">Questão 1 · 2,0 pts · Verdadeiro ou falso</div>
+<h4>Classifique e justifique as falsas</h4>
+<div class="enun"><p>Analise as afirmativas a seguir e classifique-as como verdadeiras (V) ou falsas (F). Justifique as afirmativas consideradas falsas.</p>
+<ol>
+<li>Uma variável aleatória é uma função que associa um número real a cada resultado do espaço amostral de um experimento não aleatório.</li>
+<li>Uma variável aleatória contínua pode assumir qualquer valor pertencente a determinado intervalo, e suas probabilidades são calculadas por meio da área sob a função densidade.</li>
+<li>Para uma variável aleatória contínua X, a probabilidade P(X = x) pode ser positiva quando x corresponde ao valor médio da distribuição.</li>
+<li>Se X é uma variável aleatória discreta, então a soma das probabilidades associadas a todos os seus possíveis valores deve ser igual a 1.</li>
+<li>Uma variável aleatória discreta pode ser obtida por contagem, enquanto uma variável aleatória contínua é normalmente obtida por mensuração.</li>
+<li>A esperança matemática representa necessariamente um valor que a variável aleatória pode assumir.</li>
+<li>A variância mede a dispersão dos valores da variável aleatória em torno de sua função de acumulação.</li>
+<li>Duas variáveis aleatórias que possuem a mesma esperança matemática também possuem necessariamente a mesma variância e a mesma distribuição.</li>
+<li>Tanto para variáveis discretas quanto para contínuas, a função de distribuição acumulada é definida por F(x) = P(X ≤ x).</li>
+<li>Se Y = aX + b, em que a e b são constantes, então E(Y) = aE(X) + b e Var(Y) = aVar(X) + b.</li>
+</ol></div>
+<details><summary>Gabarito com justificativas</summary><div class="sol">
+<div class="scroll"><table class="calc">
+<tr><th>Item</th><th>V/F</th><th>Por quê</th></tr>
+<tr><td>1. VA associa número a resultado de experimento <i>não aleatório</i></td><td><b>F</b></td><td>A variável aleatória é definida sobre o espaço amostral de um experimento <b>aleatório</b>.</td></tr>
+<tr><td>2. VA contínua assume qualquer valor num intervalo; probabilidade = área</td><td><b>V</b></td><td>É a definição: \(P(a\le X\le b)=\int_a^b f(x)\,dx\).</td></tr>
+<tr><td>3. Contínua: P(X = x) pode ser positiva na média</td><td><b>F</b></td><td>Na contínua, \(P(X=x)=0\) para <b>qualquer</b> x, inclusive a média. Um ponto não tem área.</td></tr>
+<tr><td>4. Discreta: probabilidades somam 1</td><td><b>V</b></td><td>\(\sum P(X=x)=1\).</td></tr>
+<tr><td>5. Discreta por contagem, contínua por mensuração</td><td><b>V</b></td><td>Ex.: nº de clientes (conta) × renda, altura, tempo (mede).</td></tr>
+<tr><td>6. E(X) é necessariamente um valor que X pode assumir</td><td><b>F</b></td><td>Contraexemplo: num dado, E(X) = 3,5, que nunca sai. Também na Q3 abaixo: E(X) = 4,5 vendas.</td></tr>
+<tr><td>7. Variância mede dispersão em torno da <i>função de acumulação</i></td><td><b>F</b></td><td>Mede a dispersão em torno da <b>média</b>: \(Var(X)=E[(X-\mu)^2]\).</td></tr>
+<tr><td>8. Mesma esperança ⇒ mesma variância e distribuição</td><td><b>F</b></td><td>Contraexemplo: X = 0 sempre e Y = −1 ou 1 com prob. ½. Ambas têm média 0, mas Var(X) = 0 e Var(Y) = 1.</td></tr>
+<tr><td>9. F(x) = P(X ≤ x) vale para discretas e contínuas</td><td><b>V</b></td><td>A FDA tem a mesma definição nos dois casos.</td></tr>
+<tr><td>10. Y = aX + b ⇒ E(Y) = aE(X) + b e Var(Y) = aVar(X) + b</td><td><b>F</b></td><td>A esperança está certa, mas \(Var(Y)=a^2\,Var(X)\): o a entra <b>ao quadrado</b> e o b <b>some</b> (somar constante só desloca, não espalha).</td></tr>
+</table></div>
+<div class="trap"><b>Erro da prova corrigida:</b> o item 7 foi marcado V. Cuidado com a pegadinha: a palavra-chave certa é “média”, não “função de acumulação”.</div>
+</div></details></div>
+
+<!-- P2 -->
+<div class="ex"><div class="tag">Questão 2 · 2,0 pts · Dissertativa</div>
+<h4>Discorra sobre as principais distribuições: conceito, fórmulas e aplicações</h4>
+<div class="enun"><p>Discorra sobre as principais distribuições estudadas em sala. Apresente cada uma delas com suas principais características: conceito, fórmulas e aplicações.</p></div>
+<details><summary>Resposta modelo</summary><div class="sol">
+<p>Para tirar nota cheia, cada distribuição precisa ter os <b>três</b> itens pedidos: conceito, fórmulas (probabilidade, média e variância) e uma aplicação econômica.</p>
+<div class="scroll"><table class="calc">
+<tr><th>Distribuição</th><th>Conceito</th><th>Fórmulas</th><th>Aplicação</th></tr>
+<tr><td><b>Uniforme discreta</b></td><td>n valores inteiros igualmente prováveis</td><td>\(P(X=x)=\tfrac1n\); \(E=\tfrac{a+b}{2}\); \(Var=\tfrac{n^2-1}{12}\)</td><td>Nº de vendas entre 2 e 7, todas igualmente prováveis</td></tr>
+<tr><td><b>Bernoulli</b></td><td>Um único ensaio com dois resultados: sucesso (1) ou fracasso (0)</td><td>\(P(X=1)=p\); \(E=p\); \(Var=p(1-p)\)</td><td>Um cliente aceita ou não o cartão</td></tr>
+<tr><td><b>Binomial</b></td><td>Nº de sucessos em n ensaios de Bernoulli independentes, com mesmo p</td><td>\(P(X=k)=\binom nk p^k(1-p)^{n-k}\); \(E=np\); \(Var=np(1-p)\)</td><td>Quantos de 10 clientes atrasam o pagamento</td></tr>
+<tr><td><b>Poisson</b></td><td>Nº de ocorrências num intervalo (tempo, espaço), taxa média λ</td><td>\(P(X=k)=\dfrac{e^{-\lambda}\lambda^k}{k!}\); \(E=Var=\lambda\)</td><td>Chegadas de clientes por hora, falhas por mês</td></tr>
+<tr><td><b>Uniforme contínua</b></td><td>Qualquer valor em [a, b] com a mesma densidade</td><td>\(f(x)=\tfrac{1}{b-a}\); \(E=\tfrac{a+b}{2}\); \(Var=\tfrac{(b-a)^2}{12}\)</td><td>Tempo de espera entre 0 e 30 min</td></tr>
+<tr><td><b>Normal</b></td><td>Contínua, simétrica em forma de sino, definida por μ e σ</td><td>\(Z=\dfrac{X-\mu}{\sigma}\); \(E=\mu\); \(Var=\sigma^2\); regra 68–95–99,7</td><td>Salários, demanda, retornos, notas</td></tr>
+</table></div>
+<div class="tip">Dica de prova: se faltar tempo, escreva ao menos Bernoulli, Binomial, Poisson e Normal completas. Uma linha de aplicação por distribuição já mostra que você sabe quando usar cada uma.</div>
+</div></details></div>
+
+<!-- P3 -->
+<div class="ex"><div class="tag">Questão 3 · 1,0 pt · Uniforme discreta</div>
+<h4>Entre 2 e 7 vendas por dia, todos os inteiros igualmente prováveis. Lucro de R$ 120 por venda.</h4>
+<div class="enun"><p>Uma empresa realiza diariamente entre 2 e 7 vendas, sendo todos os valores inteiros desse intervalo igualmente prováveis. Considere a variável aleatória X como o número de vendas realizadas em determinado dia.</p>
+<ol type="a">
+<li>Qual a distribuição de probabilidade de X? Justifique sua resposta.</li>
+<li>Determine o número esperado de vendas diárias.</li>
+<li>Calcule a variância e o desvio-padrão de X.</li>
+<li>Sabendo que o lucro obtido em cada venda é de R$ 120,00, determine o lucro diário esperado da empresa. <b>Interprete o resultado.</b></li>
+</ol></div>
+<details><summary>Solução passo a passo</summary><div class="sol">
+
+<h5>(a) Qual a distribuição? Justifique.</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> Valores possíveis: 2, 3, 4, 5, 6, 7, ou seja, n = 6 valores, “igualmente prováveis”.</li>
+<li><span class="lbl">Resposta</span> <span class="ans">X ~ Uniforme discreta em {2, …, 7}</span><br>Justificativa: X é discreta (conta vendas), assume um número finito de valores e todos têm a mesma probabilidade, \(P(X=x)=\tfrac16\).</li>
+</ol>
+
+<h5>(b) Número esperado de vendas</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\frac{a+b}{2}\]<p>Na uniforme, a média é o ponto do meio entre o menor (a) e o maior (b) valor.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(E(X)=\dfrac{2+7}{2}\)</li>
+<li><span class="lbl">Contas</span> \(\dfrac{9}{2}=4{,}5\)</li>
+<li><span class="lbl">Conferindo pela definição</span> \(E(X)=\sum x\,P(x)=\tfrac16(2+3+4+5+6+7)=\tfrac{27}{6}=4{,}5\) ✓</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 4,5 vendas por dia</span> (média de longo prazo; nenhum dia tem 4,5 vendas).</li>
+</ol>
+
+<h5>(c) Variância e desvio-padrão</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[Var(X)=\frac{n^2-1}{12}\]<p>n = quantidade de valores possíveis (aqui, 6). Só vale para inteiros consecutivos.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(Var(X)=\dfrac{6^2-1}{12}=\dfrac{36-1}{12}\)</li>
+<li><span class="lbl">Contas</span> \(\dfrac{35}{12}\approx2{,}917\)</li>
+<li><span class="lbl">Conferindo pela definição</span> \(E(X^2)=\tfrac16(4+9+16+25+36+49)=\tfrac{139}{6}\approx23{,}167\) <br> \(Var(X)=E(X^2)-[E(X)]^2=23{,}167-4{,}5^2=23{,}167-20{,}25=2{,}917\) ✓</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[\sigma=\sqrt{Var(X)}\]</div></li>
+<li><span class="lbl">Contas</span> \(\sigma=\sqrt{2{,}917}\approx1{,}708\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">Var(X) ≈ 2,917</span> <span class="ans">σ ≈ 1,71 vendas</span></li>
+</ol>
+
+<h5>(d) Lucro diário esperado. Interprete.</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> Lucro diário L = 120 · X (cada venda dá R$ 120).</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(aX+b)=a\,E(X)+b\]<p>Aqui a = 120 e b = 0.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(E(L)=120\times E(X)=120\times4{,}5\)</li>
+<li><span class="lbl">Contas</span> \(120\times4{,}5=540\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(L) = R$ 540 por dia</span><br>Interpretação: no longo prazo, a empresa lucra <b>em média</b> R$ 540 por dia. Em um dia específico o lucro será 240, 360, …, 840; o 540 é a média ao longo de muitos dias.</li>
+</ol>
+<div class="trap"><b>Erro da prova corrigida:</b> os números estavam certos (4,5; 2,917; 1,7; 540), mas sem nenhuma conta. A professora escreveu “o cálculo deve estar na prova”. Além disso, “em um dia ela tem lucro de 540” está impreciso: o certo é <b>em média</b>.</div>
+</div></details></div>
+
+<!-- P4 -->
+<div class="ex"><div class="tag">Questão 4 · 1,0 pt · Binomial</div>
+<h4>20% dos clientes atrasam o pagamento; 10 clientes escolhidos de forma independente. X = nº que atrasa.</h4>
+<div class="enun"><p>Uma instituição financeira verificou que 20% dos clientes atrasam o pagamento mensal de seus empréstimos. Em determinado mês, são selecionados aleatoriamente 10 clientes, considerando que o comportamento de pagamento de cada cliente é independente. Seja X a variável aleatória que representa o número de clientes que atrasam o pagamento.</p>
+<ol type="a">
+<li>Qual a distribuição de X? Quais são os parâmetros? Justifique sua resposta.</li>
+<li>Calcule a probabilidade de exatamente 2 clientes atrasarem o pagamento.</li>
+<li>Calcule a probabilidade de pelo menos 1 cliente atrasar o pagamento.</li>
+<li>Determine o número esperado de clientes inadimplentes e a variância de X. <b>Interprete o resultado.</b></li>
+</ol></div>
+<details><summary>Solução passo a passo</summary><div class="sol">
+
+<h5>(a) Distribuição e parâmetros</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> n = 10 clientes; cada um atrasa (sucesso) com p = 0,20; independentes.</li>
+<li><span class="lbl">Resposta</span> <span class="ans">X ~ Binomial(n = 10, p = 0,2)</span><br>Justificativa: são 10 ensaios de Bernoulli <b>independentes</b>, cada um com dois resultados (atrasa / não atrasa) e a <b>mesma</b> probabilidade p = 0,2. X conta quantos sucessos ocorrem.</li>
+</ol>
+
+<h5>(b) P(exatamente 2 atrasarem)</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(X=k)=\binom nk\,p^k\,(1-p)^{n-k}\]</div></li>
+<li><span class="lbl">Substituindo</span> \(P(X=2)=\binom{10}{2}\,(0{,}2)^2\,(0{,}8)^8\)</li>
+<li><span class="lbl">Contas</span> \(\binom{10}{2}=\dfrac{10\times9}{2\times1}=45\) <br> \((0{,}2)^2=0{,}04\) <br> \((0{,}8)^8=0{,}16777\) <br> \(45\times0{,}04=1{,}8\) <br> \(1{,}8\times0{,}16777=0{,}3020\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X = 2) ≈ 0,3020 (30,2%)</span></li>
+</ol>
+
+<h5>(c) P(pelo menos 1 atrasar)</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(X\ge1)=1-P(X=0)\]<p>“Pelo menos 1” tem 10 casos (1, 2, …, 10); o complemento tem só 1 caso (0). Muito mais rápido.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(P(X=0)=\binom{10}{0}(0{,}2)^0(0{,}8)^{10}=1\times1\times(0{,}8)^{10}\)</li>
+<li><span class="lbl">Contas</span> \((0{,}8)^{10}=0{,}1074\) <br> \(1-0{,}1074=0{,}8926\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X ≥ 1) ≈ 0,8926 (89,26%)</span></li>
+</ol>
+
+<h5>(d) Número esperado e variância. Interprete.</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=np\qquad Var(X)=np(1-p)\]</div></li>
+<li><span class="lbl">Contas</span> \(E(X)=10\times0{,}2=2\) <br> \(Var(X)=10\times0{,}2\times0{,}8=1{,}6\) <br> \(\sigma=\sqrt{1{,}6}\approx1{,}26\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 2 clientes</span> <span class="ans">Var(X) = 1,6</span><br>Interpretação: a cada grupo de 10 clientes, espera-se que <b>em média 2</b> atrasem. O desvio-padrão de ≈ 1,26 cliente indica que, tipicamente, o número de atrasos fica perto de 2, variando cerca de 1 para mais ou para menos.</li>
+</ol>
+<div class="trap"><b>Erro da prova corrigida:</b> valeu só 0,2. Os números de (b), (c) e (d) estavam certos, mas a justificativa do item (a) e as contas não estavam na folha. Escreva a fórmula da Binomial com os números substituídos.</div>
+</div></details></div>
+
+<!-- P5 -->
+<div class="ex"><div class="tag">Questão 5 · 1,0 pt · Bernoulli</div>
+<h4>Probabilidade de o cliente aceitar o cartão = 40%. X = 1 se aceita, 0 se não. Receita de R$ 80 quando aceita.</h4>
+<div class="enun"><p>Uma instituição financeira oferece um cartão de crédito a um cliente previamente selecionado. Com base em dados históricos, a probabilidade de o cliente aceitar a oferta é de 40%. Defina a variável aleatória X da seguinte forma: X = 1 se o cliente aceitar o cartão; X = 0 se o cliente não aceitar o cartão.</p>
+<ol type="a">
+<li>Qual a distribuição de X? Quais são os parâmetros? Justifique sua resposta.</li>
+<li>Calcule a esperança matemática de X.</li>
+<li>Determine a variância e o desvio-padrão de X.</li>
+<li>Sabendo que a instituição obtém uma receita de R$ 80,00 quando o cliente aceita o cartão, determine a receita esperada com essa oferta. <b>Interprete o resultado.</b></li>
+</ol></div>
+<details><summary>Solução passo a passo</summary><div class="sol">
+
+<h5>(a) Distribuição e parâmetro</h5>
+<ol class="passos">
+<li><span class="lbl">Resposta</span> <span class="ans">X ~ Bernoulli(p = 0,4)</span><br>Justificativa: um único cliente, um único ensaio, dois resultados (1 = aceita, 0 = não aceita) e P(X = 1) = 0,4.</li>
+</ol>
+
+<h5>(b) Esperança</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\sum x\,P(x)=0\cdot(1-p)+1\cdot p=p\]</div></li>
+<li><span class="lbl">Contas</span> \(E(X)=0\times0{,}6+1\times0{,}4=0{,}4\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 0,4</span> (40% dos clientes aceitam, em média).</li>
+</ol>
+
+<h5>(c) Variância e desvio-padrão</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[Var(X)=p(1-p)\]</div></li>
+<li><span class="lbl">Contas</span> \(Var(X)=0{,}4\times0{,}6=0{,}24\) <br> \(\sigma=\sqrt{0{,}24}\approx0{,}49\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">Var(X) = 0,24</span> <span class="ans">σ ≈ 0,49</span></li>
+</ol>
+<div class="trap"><b>Cuidado:</b> a variância é 0,24, <b>não</b> “24%”. Variância não é probabilidade e não se escreve em porcentagem.</div>
+
+<h5>(d) Receita esperada. Interprete.</h5>
+<ol class="passos">
+<li><span class="lbl">Dados</span> Receita R = 80 · X (80 se aceita, 0 se não).</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(aX)=a\,E(X)\]</div></li>
+<li><span class="lbl">Contas</span> \(E(R)=80\times0{,}4=32\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(R) = R$ 32 por cliente abordado</span><br>Interpretação: cada cliente gera R$ 80 ou R$ 0, nunca R$ 32. Mas, oferecendo o cartão a muitos clientes, a receita média por cliente abordado é R$ 32 (ex.: 100 clientes → cerca de R$ 3.200).</li>
+</ol>
+<div class="trap"><b>Erro da prova corrigida:</b> nota 0 com o comentário “cadê os cálculos?”. A interpretação de (d) estava incompleta. Mostre a conta 80 × 0,4 = 32 e diga o que o número significa.</div>
+</div></details></div>
+
+<!-- P6 -->
+<div class="ex"><div class="tag">Questão 6 · 1,0 pt · Normal</div>
+<h4>Demanda mensal ~ Normal com μ = 2.000 e σ = 300 unidades</h4>
+<div class="enun"><p>A demanda mensal por determinado produto é normalmente distribuída, com média de 2.000 unidades e desvio-padrão de 300 unidades. Considere X a demanda mensal.</p>
+<ol type="a">
+<li>Calcule a probabilidade de a demanda ser superior a 2.500 unidades.</li>
+<li>Calcule a probabilidade de a demanda estar entre 1.700 e 2.300 unidades.</li>
+<li>Determine a esperança e a variância da demanda.</li>
+<li>Interprete os resultados e explique como a distribuição normal pode auxiliar a empresa na definição de sua política de estoques.</li>
+</ol></div>
+<details><summary>Solução passo a passo</summary><div class="sol">
+
+<h5>(a) P(demanda &gt; 2.500)</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[Z=\frac{X-\mu}{\sigma}\]<p>Transforma X na normal padrão para poder usar a tabela.</p></div></li>
+<li><span class="lbl">Substituindo</span> \(Z=\dfrac{2500-2000}{300}=\dfrac{500}{300}\)</li>
+<li><span class="lbl">Contas</span> \(Z\approx1{,}67\)</li>
+<li><span class="lbl">Tabela</span> A tabela (área de 0 até z) dá \(P(0<Z<1{,}67)=0{,}4525\).</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(Z>z)=0{,}5-P(0<Z<z)\]<p>Metade da curva (0,5) fica à direita do zero; tire a parte entre 0 e z.</p></div></li>
+<li><span class="lbl">Contas</span> \(0{,}5-0{,}4525=0{,}0475\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">P(X &gt; 2.500) ≈ 0,0475 (4,75%)</span></li>
+</ol>
+<div class="trap"><b>Erro da prova corrigida:</b> respondeu 45,25%, que é só o valor da tabela. Faltou fazer 0,5 − 0,4525. Pergunte sempre: “a área que eu quero é a da tabela, ou o que sobra?” Uma demanda 500 acima da média não pode ter quase 50% de chance.</div>
+
+<h5>(b) P(1.700 &lt; demanda &lt; 2.300)</h5>
+<ol class="passos">
+<li><span class="lbl">Substituindo</span> \(Z_1=\dfrac{1700-2000}{300}=\dfrac{-300}{300}=-1\) <br> \(Z_2=\dfrac{2300-2000}{300}=\dfrac{300}{300}=1\)</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[P(-z<Z<z)=2\times P(0<Z<z)\]<p>Intervalo simétrico: as duas metades são iguais.</p></div></li>
+<li><span class="lbl">Contas</span> Tabela: \(P(0<Z<1)=0{,}3413\) <br> \(2\times0{,}3413=0{,}6826\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">≈ 0,6826 (68,26%)</span>: é o intervalo μ ± 1σ da regra 68–95–99,7.</li>
+</ol>
+<div class="trap"><b>Erro da prova corrigida:</b> respondeu 31,73%, que é o <b>complemento</b> (a chance de ficar fora do intervalo). “Entre” é a área do meio.</div>
+
+<h5>(c) Esperança e variância</h5>
+<ol class="passos">
+<li><span class="lbl">Fórmula</span><div class="formula">\[E(X)=\mu\qquad Var(X)=\sigma^2\]</div></li>
+<li><span class="lbl">Contas</span> \(E(X)=2000\) <br> \(Var(X)=300^2=90.000\)</li>
+<li><span class="lbl">Resposta</span> <span class="ans">E(X) = 2.000 unidades</span> <span class="ans">Var(X) = 90.000 unidades²</span></li>
+</ol>
+<div class="trap"><b>Erro da prova corrigida:</b> escreveu Var(X) = 2.000. Na Normal, a variância é σ², não μ. (E = Var só acontece na <b>Poisson</b>.)</div>
+
+<h5>(d) Interprete e explique o uso para estoques</h5>
+<ol class="passos">
+<li><span class="lbl">Resposta modelo</span> A demanda média é de 2.000 unidades por mês e varia, tipicamente, 300 unidades para mais ou para menos. Cerca de 68% dos meses ficam entre 1.700 e 2.300, e só 4,75% dos meses passam de 2.500.<br><br>
+Para a política de estoques, a empresa escolhe o risco de faltar produto que aceita e calcula o estoque necessário. Exemplo: para atender 95% dos meses, usa z = 1,645:<br>
+\(\text{estoque}=\mu+z\,\sigma=2000+1{,}645\times300=2000+493{,}5\approx2.494\) unidades.<br>
+Com estoque de 2.500 unidades, a chance de faltar produto é de ≈ 4,75% (item a). Assim a Normal ajuda a equilibrar o custo de estoque parado com o custo de perder vendas.</li>
+</ol>
+</div></details></div>
+
+<!-- P7 -->
+<div class="ex"><div class="tag">Questão 7 · 2,0 pts · Normal a partir do gráfico</div>
+<h4>Salários mensais ~ Normal, a partir de um gráfico</h4>
+<div class="enun"><p>Os salários mensais dos trabalhadores de determinado setor da economia seguem uma distribuição normal. Observe o gráfico apresentado e utilize as informações indicadas no eixo horizontal para responder às questões.</p>
+<svg viewBox="0 0 420 170" role="img" aria-label="Curva normal dos salários com marcas em 3.000, 4.000, 5.000, 6.000 e 7.000" style="width:100%;max-width:460px;display:block;margin:.4rem 0">
+<path d="M20,148 C100,147 120,140 140,120 C170,85 180,22 210,22 C240,22 250,85 280,120 C300,140 320,147 400,148" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="20" y1="148" x2="400" y2="148" stroke="currentColor" stroke-width="1"/>
+<g stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" opacity=".55">
+<line x1="110" y1="20" x2="110" y2="148"/><line x1="160" y1="20" x2="160" y2="148"/><line x1="210" y1="20" x2="210" y2="148"/><line x1="260" y1="20" x2="260" y2="148"/><line x1="310" y1="20" x2="310" y2="148"/></g>
+<g font-size="11" text-anchor="middle" fill="currentColor">
+<text x="110" y="163">3.000</text><text x="160" y="163">4.000</text><text x="210" y="163">5.000</text><text x="260" y="163">6.000</text><text x="310" y="163">7.000</text>
+<text x="122" y="120">μ−2σ</text><text x="146" y="62">μ−σ</text><text x="274" y="62">μ+σ</text><text x="298" y="120">μ+2σ</text></g>
+</svg>
+<ol type="a">
+<li>A partir do gráfico, identifique a média e o desvio-padrão dos salários.</li>
+</ol>
+<p style="font-size:.85rem;color:var(--muted)">Os demais itens desta questão não apareciam na foto da prova.</p></div>
+<details><summary>Solução passo a passo</summary><div class="sol">
+
+<h5>(a) Média e desvio-padrão a partir do gráfico</h5>
+<ol class="passos">
+<li><span class="lbl">Média</span> A Normal é simétrica, então a média fica no <b>pico</b> da curva, marcado em 5.000.</li>
+<li><span class="lbl">Fórmula</span><div class="formula">\[\sigma=(\mu+\sigma)-\mu\]<p>O desvio-padrão é a distância entre a média e a marca μ + σ.</p></div></li>
+<li><span class="lbl">Contas</span> \(\sigma=6000-5000=1000\) <br> Conferindo com 2σ: \(7000-5000=2000=2\times1000\) ✓</li>
+<li><span class="lbl">Resposta</span> <span class="ans">μ = R$ 5.000</span> <span class="ans">σ = R$ 1.000</span></li>
+</ol>
+
+<h5>O que costuma vir nos itens seguintes</h5>
+<p>A foto mostra só o item (a). Com μ e σ do gráfico, as perguntas típicas saem direto da regra empírica:</p>
+<ul>
+<li>Entre R$ 4.000 e R$ 6.000 (μ ± 1σ): ≈ <b>68%</b> dos trabalhadores.</li>
+<li>Entre R$ 3.000 e R$ 7.000 (μ ± 2σ): ≈ <b>95%</b>.</li>
+<li>Acima de R$ 7.000: ≈ (100% − 95%)/2 = <b>2,5%</b>.</li>
+<li>Acima de R$ 6.500: \(Z=\dfrac{6500-5000}{1000}=1{,}5\); \(P=0{,}5-0{,}4332=0{,}0668\) (6,68%).</li>
+</ul>
+</div></details></div>
+
+</div>
+<!-- ============ EXTRAS ============ -->
+<h2 id="extras">Exercícios extras (simulado)</h2>
+<p class="lead">Criados no estilo do professor. Use papel e calculadora; só abra o gabarito depois.</p>
+<div class="toolbar">
+  <button type="button" id="openExtra">Abrir todos os gabaritos</button>
+  <button type="button" id="closeExtra">Fechar todos</button>
+</div>
+
+<div id="extra-qs">
+
+<div class="ex"><div class="tag">Extra 1 · Discreta, FDA, E e Var</div>
+<h4>Vendas diárias de uma loja de eletrônicos</h4>
+<div class="scroll"><table style="width:auto">
+<tr><th>x (unidades)</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td></tr>
+<tr><th>P(X = x)</th><td class="num">0,05</td><td class="num">0,15</td><td class="num">0,40</td><td class="num">0,25</td><td class="num">0,15</td></tr>
+</table></div>
+<p>Calcule (a) F(2), (b) P(X &gt; 2), (c) E(X), (d) E(X²), Var(X) e DP(X).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) F(2) = 0,05 + 0,15 + 0,40 = <span class="ans">0,60</span></p>
+<p>(b) P(X &gt; 2) = 1 − F(2) = <span class="ans">0,40</span></p>
+<p>(c) E(X) = 0 + 0,15 + 0,80 + 0,75 + 0,60 = <span class="ans">2,3</span></p>
+<p>(d) E(X²) = 0 + 0,15 + 1,60 + 2,25 + 2,40 = 6,4; Var = 6,4 − 2,3² = 6,4 − 5,29 = <span class="ans">1,11</span>; DP ≈ <span class="ans">1,054</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 2 · Achar a constante</div>
+<h4>p(x) = k·x para x = 1, 2, 3, 4</h4>
+<p>(a) Encontre k para que p(x) seja uma função de probabilidade. (b) Calcule E(X) e Var(X).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) Soma = 1: k(1+2+3+4) = 10k = 1 → <span class="ans">k = 0,1</span></p>
+<p>(b) E(X) = Σx·0,1x = 0,1(1+4+9+16) = <span class="ans">3</span>; E(X²) = 0,1(1+8+27+64) = 10; Var = 10 − 9 = <span class="ans">1</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 3 · Propriedades lineares</div>
+<h4>E(X) = 4 e Var(X) = 9. Seja Y = 3 − 2X.</h4>
+<p>Calcule E(Y), Var(Y) e DP(Y).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>E(Y) = 3 − 2·4 = <span class="ans">−5</span></p>
+<p>Var(Y) = (−2)²·9 = <span class="ans">36</span> (o sinal some ao elevar ao quadrado; o 3 não entra)</p>
+<p>DP(Y) = |−2|·3 = <span class="ans">6</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 4 · Contínua com integral</div>
+<h4>f(x) = 3x² para 0 ≤ x ≤ 1</h4>
+<p>(a) Mostre que é uma densidade. (b) E(X). (c) Var(X). (d) P(X ≤ 0,5).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) \(\int_0^1 3x^2dx=x^3\big|_0^1=1\) ✓ (e f ≥ 0)</p>
+<p>(b) \(E(X)=\int_0^1 x\cdot3x^2dx=\frac{3x^4}{4}\big|_0^1=\) <span class="ans">0,75</span></p>
+<p>(c) \(E(X^2)=\int_0^1 3x^4dx=\frac35\); Var = 0,6 − 0,5625 = <span class="ans">0,0375</span></p>
+<p>(d) \(F(0{,}5)=0{,}5^3=\) <span class="ans">0,125</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 5 · Bernoulli</div>
+<h4>Uma nota fiscal tem 25% de chance de conter erro. Uma nota é auditada.</h4>
+<p>Defina X, identifique a distribuição e calcule E(X) e Var(X).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>X = 1 se tem erro, 0 se não. <b>Bernoulli(0,25)</b>.</p>
+<p>E(X) = <span class="ans">0,25</span>; Var(X) = 0,25·0,75 = <span class="ans">0,1875</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 6 · Binomial</div>
+<h4>4 clientes recebem oferta; cada um aceita com p = 0,2, de forma independente.</h4>
+<p>(a) P(nenhum aceitar). (b) P(pelo menos um aceitar). (c) P(exatamente 2). (d) E(X) e Var(X).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) 0,8⁴ = <span class="ans">0,4096</span></p>
+<p>(b) 1 − 0,4096 = <span class="ans">0,5904</span> (complemento!)</p>
+<p>(c) \(\binom42\)(0,2)²(0,8)² = 6·0,04·0,64 = <span class="ans">0,1536</span></p>
+<p>(d) E = 4·0,2 = <span class="ans">0,8</span>; Var = 4·0,2·0,8 = <span class="ans">0,64</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 7 · Poisson</div>
+<h4>Uma agência recebe em média 2 reclamações por dia (e⁻² ≈ 0,1353).</h4>
+<p>(a) P(nenhuma reclamação). (b) P(no máximo 2). (c) P(3 ou mais).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) P(0) = e⁻² = <span class="ans">0,1353</span></p>
+<p>(b) P(0) + P(1) + P(2) = e⁻²(1 + 2 + 4/2) = 5·0,1353 = <span class="ans">0,6767</span></p>
+<p>(c) 1 − 0,6767 = <span class="ans">0,3233</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 8 · Poisson com mudança de intervalo (desafio)</div>
+<h4>Um caixa eletrônico recebe em média 3 clientes por hora. Qual a probabilidade de nenhum cliente em 2 horas? (e⁻⁶ ≈ 0,00248)</h4>
+<details><summary>Gabarito</summary><div class="sol">
+<p>O λ acompanha o intervalo: em 2 horas, λ = 3·2 = 6.</p>
+<p>P(X = 0) = e⁻⁶ ≈ <span class="ans">0,00248 (0,25%)</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 9 · Uniforme contínua e FDA</div>
+<h4>O horário de chegada de um ônibus (em minutos após as 8h) é X ~ U(0, 60).</h4>
+<p>(a) Escreva F(x). (b) P(X &gt; 45). (c) E(X), Var(X) e σ.</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) F(x) = x/60 para 0 ≤ x ≤ 60 (0 antes, 1 depois)</p>
+<p>(b) 1 − F(45) = 1 − 0,75 = <span class="ans">0,25</span></p>
+<p>(c) E = <span class="ans">30 min</span>; Var = 60²/12 = <span class="ans">300</span>; σ ≈ <span class="ans">17,32 min</span></p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 10 · Normal: três tipos de pergunta</div>
+<h4>O preço de um produto é X ~ N(50, 5²). Use P(Z ≤ 1) = 0,8413 e P(Z ≤ 2) = 0,9772.</h4>
+<p>(a) P(X ≤ 55). (b) P(X &gt; 60). (c) P(40 ≤ X ≤ 60). (d) P(X &lt; 45).</p>
+<details><summary>Gabarito</summary><div class="sol">
+<p>(a) Z = 1 → <span class="ans">0,8413</span></p>
+<p>(b) Z = 2 → 1 − 0,9772 = <span class="ans">0,0228</span></p>
+<p>(c) Z de −2 a 2 → 0,9772 − (1 − 0,9772) = <span class="ans">0,9544</span> (≈ 95% da regra empírica)</p>
+<p>(d) Z = −1 → 1 − 0,8413 = <span class="ans">0,1587</span> (simetria)</p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 11 · Comparar com Z</div>
+<h4>Ana tirou 7,5 numa prova com notas N(6; 1²). Bruno tirou 80 noutra prova com notas N(70; 8²). Quem foi melhor relativamente?</h4>
+<details><summary>Gabarito</summary><div class="sol">
+<p>Z_Ana = (7,5 − 6)/1 = 1,5; Z_Bruno = (80 − 70)/8 = 1,25.</p>
+<p><span class="ans">Ana</span>: está mais desvios-padrão acima da média da sua turma.</p>
+</div></details></div>
+
+<div class="ex"><div class="tag">Extra 12 · Identifique a distribuição</div>
+<h4>Diga qual distribuição modela cada caso e o(s) parâmetro(s).</h4>
+<ol type="a">
+<li>Número de acidentes por mês numa rodovia, média 4.</li>
+<li>Se um único cliente paga o boleto em dia (p = 0,9).</li>
+<li>Número de clientes, entre 15 atendidos, que compram (p = 0,3).</li>
+<li>Peso de pacotes, média 1 kg e DP 0,05 kg, formato de sino.</li>
+<li>Tempo de espera, igualmente provável entre 5 e 25 minutos.</li>
+</ol>
+<details><summary>Gabarito</summary><div class="sol">
+<p>a) <b>Poisson(λ = 4)</b> · b) <b>Bernoulli(p = 0,9)</b> · c) <b>Binomial(n = 15, p = 0,3)</b> · d) <b>Normal N(1; 0,05²)</b> · e) <b>Uniforme contínua U(5, 25)</b></p>
+</div></details></div>
+</div>
+
+<!-- ============ ARMADILHAS ============ -->
+<h2 id="armadilhas">Armadilhas que tiram ponto</h2>
+<div class="trap"><b>Var(aX + b) ≠ a·Var(X) + b.</b> É a²·Var(X); o b some. Com a negativo, o sinal também some.</div>
+<div class="trap"><b>Var = E(X²) − [E(X)]².</b> Não confunda E(X²) (média dos quadrados) com [E(X)]² (quadrado da média).</div>
+<div class="trap"><b>“Pelo menos” e “mais que”:</b> use o complemento. P(X ≥ 2) = 1 − P(0) − P(1).</div>
+<div class="trap"><b>Discreta: ≤ e &lt; são diferentes.</b> P(X ≤ 1) inclui o 1; P(X &lt; 1) = P(X = 0). Na contínua tanto faz.</div>
+<div class="trap"><b>Normal: a tabela dá a área à esquerda.</b> Para “maior que”, faça 1 − tabela. Para Z negativo, use simetria.</div>
+<div class="trap"><b>N(μ, σ²) traz a variância.</b> Em N(12000, 1500²), σ = 1500, não 1500². Divida por σ na padronização.</div>
+<div class="trap"><b>Poisson: λ é para o intervalo pedido.</b> Se a média é por hora e a pergunta é em 2 horas, dobre λ.</div>
+<div class="trap"><b>Interprete!</b> O professor pede “interprete no contexto econômico”: E(X) é média de longo prazo, DP é risco, Z é “quantos desvios-padrão da média”.</div>
+
+<!-- ============ TABELAS ============ -->
+<h2 id="tabelas">Valores úteis</h2>
+<div class="scroll"><table style="width:auto">
+<tr><th>λ</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr>
+<tr><th>e<sup>−λ</sup></th><td class="num">0,3679</td><td class="num">0,1353</td><td class="num">0,0498</td><td class="num">0,0183</td><td class="num">0,00674</td><td class="num">0,00248</td></tr>
+</table></div>
+<div class="scroll"><table style="width:auto">
+<tr><th>z</th><td class="num">0,5</td><td class="num">1,0</td><td class="num">1,28</td><td class="num">1,5</td><td class="num">1,645</td><td class="num">1,96</td><td class="num">2,0</td><td class="num">2,5</td><td class="num">3,0</td></tr>
+<tr><th>P(Z ≤ z)</th><td class="num">0,6915</td><td class="num">0,8413</td><td class="num">0,8997</td><td class="num">0,9332</td><td class="num">0,9500</td><td class="num">0,9750</td><td class="num">0,9772</td><td class="num">0,9938</td><td class="num">0,9987</td></tr>
+</table></div>
+<p>Para z negativo: P(Z ≤ −z) = 1 − P(Z ≤ z). Exemplo: P(Z ≤ −1) = 0,1587.</p>
+
+<footer>Feito a partir dos slides das aulas (FP/FDA; Esperança, Variância e Momentos; Distribuições Discretas; Distribuições Contínuas) e da Terceira Lista de Exercícios. Boa prova!</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  try{
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{
+        delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],
+        output:"mathml",throwOnError:false
+      });
+    }
+  }catch(e){}
+  function setAll(id,open){document.querySelectorAll('#'+id+' details').forEach(function(d){d.open=open;});}
+  document.getElementById('openList').addEventListener('click',function(){setAll('lista-qs',true);});
+  document.getElementById('closeList').addEventListener('click',function(){setAll('lista-qs',false);});
+  document.getElementById('openProva').addEventListener('click',function(){setAll('prova-qs',true);});
+  document.getElementById('closeProva').addEventListener('click',function(){setAll('prova-qs',false);});
+  document.getElementById('openExtra').addEventListener('click',function(){setAll('extra-qs',true);});
+  document.getElementById('closeExtra').addEventListener('click',function(){setAll('extra-qs',false);});
+})();
+</script>
+
+</body></html>

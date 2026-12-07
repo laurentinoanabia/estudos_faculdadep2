@@ -1,15 +1,22 @@
-# História
+# História (História do Pensamento Econômico)
 
 **Professor(a):** _a preencher_
+**Livro-base:** Alexandre Lyra Martins, *A economia segundo Smith, Ricardo e Marx* (Ideia, 2021)
 
 ## Avaliações
 - 📝 Prova: 04/12/2026
 - 🎤 Apresentações: 11/12/2026
 
 ## Conteúdos
-- [ ] _a preencher_
+- [x] Cap. 1: introdução ao estudo das teorias econômicas e métodos
+- [x] Cap. 2: fisiocracia e Adam Smith
+- [x] Cap. 3: David Ricardo (valor, renda da terra, distribuição, comércio internacional)
+- [x] Cap. 4: Karl Marx (método, modos de produção, valor, dinheiro, mais-valia)
 
 ## Materiais
-- Resumos: [`resumos/`](resumos)
-- Exercícios: [`exercicios/`](exercicios)
-- Provas e revisões: [`provas/`](provas)
+
+### Resumos e guias ([`resumos/`](resumos))
+| # | Material | Conteúdo |
+|---|---|---|
+| 00 | [Plano de estudos (4 semanas)](resumos/00-plano-de-estudos-smith-ricardo-marx.md) | Cronograma de 23/11 a 19/12 com páginas e questões por sessão e a tabela do fio condutor |
+| 01 | [Guia completo: Smith, Ricardo e Marx](resumos/01-guia-completo-smith-ricardo-marx.md) | O livro inteiro, capítulo por capítulo, com quadro comparativo dos autores, exercícios resolvidos dos questionários e glossário |
