@@ -142,6 +142,6 @@ Não é lido. Deixe na tela durante as perguntas.
 3. **"E a demanda do governo e o crédito?"** Ela trata o militarismo e os empréstimos como campos da acumulação. Na leitura de Kalecki, porém, o gasto financiado por déficit cria demanda sem precisar de um meio não capitalista. Esse é o principal limite da tese.
 4. **"Por que ela é marxista se discorda de Marx?"** Ela parte do método e das categorias de Marx. Discorda da completude dos esquemas, não da teoria do valor nem da mais-valia.
 
-## Fotos históricas
+## Foto da capa
 
-O slide 1 tem uma moldura pronta para a foto: no PowerPoint, clique no ícone de imagem dentro dela, ou cole a foto e use "Enviar para trás" sobre o bloco "RL". Sugestões de domínio público no Wikimedia Commons: `File:Rosa_Luxemburg.jpg` (retrato) e `File:Rosa_Lux_Stuttgart_1907.jpg` (discurso em Stuttgart, 1907). Confira a licença na página de cada arquivo.
+A capa das duas versões já tem o retrato de Rosa Luxemburgo. A imagem tem resolução baixa (250 × 376 px); se for projetar em tela grande, troque por uma versão maior do mesmo retrato (clique com o botão direito na foto e use "Alterar imagem").
