@@ -26,3 +26,5 @@
 |---|---|
 | [Apresentação: Rosa Luxemburgo](trabalhos/rosa-luxemburgo/rosa-luxemburgo-hpe.pptx) | 12 slides (15 min) sobre a teoria da acumulação, imperialismo, críticas e atualidade, com notas do orador |
 | [Roteiro de fala](trabalhos/rosa-luxemburgo/roteiro.md) | Fala completa por slide com tempos, verificação das citações e perguntas prováveis |
+| [Apresentação: versão de 5 min](trabalhos/rosa-luxemburgo/rosa-luxemburgo-hpe-5min.pptx) | 7 slides: trajetória, teoria da acumulação, imperialismo, críticas e conclusão |
+| [Roteiro de 5 min](trabalhos/rosa-luxemburgo/roteiro-5min.md) | Fala por slide com tempos para caber em 5 minutos |
