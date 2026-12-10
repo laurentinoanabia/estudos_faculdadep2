@@ -5,7 +5,7 @@
 
 ## Avaliações
 - 📝 Prova (3ª prova, caps. 31, 32, 34 e 35): 07/12/2026
-- 🔁 Reposição: 09/12/2026
+- 🔁 Reposição da 1ª prova (Aulas 01 a 05): 09/12/2026
 
 ## Conteúdos
 - [x] Aula 01: Introdução à contabilidade social, fluxo circular da renda
@@ -39,6 +39,8 @@
 - [Revisão final: 12 questões (caps. 31, 32, 34 e 35)](exercicios/revisao-final-12-questoes-caps-31-32-34-35.md): múltipla escolha com gabarito comentado
 
 ### Provas ([`provas/`](provas))
+- [Prova 1 de 2026.2 resolvida](provas/p1-2026-2-resolvida.md): Aulas 01 a 05, passo a passo, com os erros comuns
+- [Simulado da reposição da Prova 1](provas/p1-simulado-reposicao.md): mesma estrutura, números novos, com gabarito
 - [P2 de 2026.1 resolvida](provas/p2-2026-1-resolvida.md): prova do período anterior, usada como referência
 
 > Os slides das aulas (PDFs da professora) não estão aqui porque o repositório é público.
