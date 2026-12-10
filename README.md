@@ -6,7 +6,7 @@ Tudo o que estudei neste período, organizado por disciplina: resumos, listas de
 
 | Disciplina | Pasta | O que tem | Avaliações em dezembro |
 |---|---|---|---|
-| História (Pensamento Econômico) | [`disciplinas/historia`](disciplinas/historia) | Plano de estudos, guia de Smith, Ricardo e Marx, apresentação sobre Rosa Luxemburgo | Prova 04/12 · Apresentações 11/12 |
+| História (Pensamento Econômico) | [`disciplinas/historia`](disciplinas/historia) | Plano de estudos, guia de Smith, Ricardo e Marx, apresentações sobre Rosa Luxemburgo e Alfred Marshall | Prova 04/12 · Apresentações 11/12 |
 | Direito (IED) | [`disciplinas/direito`](disciplinas/direito) | 2 guias, banco de 103 questões, trabalho do TCE-PB | Prova 04/12 |
 | Macroeconomia | [`disciplinas/macroeconomia`](disciplinas/macroeconomia) | 5 guias e podcasts, 2 listas, P2 de 2026.1 resolvida | Prova 07/12 · Reposição 09/12 |
 | Cálculo 2 | [`disciplinas/calculo-2`](disciplinas/calculo-2) | Resumo de limites e derivadas, Lista 2 com gabarito | Prova 07/12 · Reposição 11/12 |

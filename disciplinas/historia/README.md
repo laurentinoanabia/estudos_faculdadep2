@@ -26,3 +26,5 @@
 |---|---|
 | [Apresentação: Rosa Luxemburgo](trabalhos/rosa-luxemburgo/rosa-luxemburgo-hpe.pptx) | 12 slides (15 min) sobre a teoria da acumulação, imperialismo, críticas e atualidade, com notas do orador |
 | [Roteiro de fala](trabalhos/rosa-luxemburgo/roteiro.md) | Fala completa por slide com tempos, verificação das citações e perguntas prováveis |
+| [Apresentação: Alfred Marshall](trabalhos/alfred-marshall/alfred-marshall-hpe.pptx) | 12 slides (15 min) sobre os Princípios: oferta e demanda, equilíbrio parcial, elasticidade, excedente, tempo, economias externas, críticas e atualidade, com notas do orador |
+| [Roteiro de fala: Marshall](trabalhos/alfred-marshall/roteiro.md) | Fala completa por slide com tempos, verificação das citações e perguntas prováveis |
