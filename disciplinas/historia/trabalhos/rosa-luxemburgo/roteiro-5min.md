@@ -52,4 +52,4 @@ Depois de Keynes, Joan Robinson e Kalecki leram a pergunta dela como uma antecip
 
 ---
 
-**Se sobrar tempo nas perguntas:** use as respostas preparadas no fim do [roteiro de 15 minutos](roteiro.md). As pendências de citação são as mesmas: conferir na edição Zahar (1970) a redação da frase do cap. XXXI (p. 392).
+**Se sobrar tempo nas perguntas:** use as respostas preparadas no fim do [roteiro de 15 minutos](roteiro.md). A pendência de citação é a mesma: conferir na edição Zahar (1970) a redação da frase do cap. XXXI (p. 392).
