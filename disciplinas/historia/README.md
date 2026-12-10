@@ -28,3 +28,5 @@
 | [Roteiro de fala](trabalhos/rosa-luxemburgo/roteiro.md) | Fala completa por slide com tempos, verificação das citações e perguntas prováveis |
 | [Apresentação: Alfred Marshall](trabalhos/alfred-marshall/alfred-marshall-hpe.pptx) | 12 slides (15 min) sobre os Princípios: oferta e demanda, equilíbrio parcial, elasticidade, excedente, tempo, economias externas, críticas e atualidade, com notas do orador |
 | [Roteiro de fala: Marshall](trabalhos/alfred-marshall/roteiro.md) | Fala completa por slide com tempos, verificação das citações e perguntas prováveis |
+| [Apresentação: Alfred Marshall (5 min)](trabalhos/alfred-marshall/alfred-marshall-hpe-5min.pptx) | Versão curta: 5 slides e referências, centrada na tesoura e no equilíbrio parcial |
+| [Roteiro de fala: Marshall (5 min)](trabalhos/alfred-marshall/roteiro-5min.md) | Fala por slide com tempos para a versão curta |
