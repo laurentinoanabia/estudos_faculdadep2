@@ -20,3 +20,9 @@
 |---|---|---|
 | 00 | [Plano de estudos (4 semanas)](resumos/00-plano-de-estudos-smith-ricardo-marx.md) | Cronograma de 23/11 a 19/12 com páginas e questões por sessão e a tabela do fio condutor |
 | 01 | [Guia completo: Smith, Ricardo e Marx](resumos/01-guia-completo-smith-ricardo-marx.md) | O livro inteiro, capítulo por capítulo, com quadro comparativo dos autores, exercícios resolvidos dos questionários e glossário |
+
+### Trabalhos ([`trabalhos/`](trabalhos))
+| Material | Conteúdo |
+|---|---|
+| [Apresentação: Rosa Luxemburgo](trabalhos/rosa-luxemburgo/rosa-luxemburgo-hpe.pptx) | 12 slides (15 min) sobre a teoria da acumulação, imperialismo, críticas e atualidade, com notas do orador |
+| [Roteiro de fala](trabalhos/rosa-luxemburgo/roteiro.md) | Fala completa por slide com tempos, verificação das citações e perguntas prováveis |
