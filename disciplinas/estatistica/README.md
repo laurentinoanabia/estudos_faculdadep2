@@ -25,4 +25,5 @@
 - A Lista 3 resolvida está dentro do [Guia P2](resumos/02-guia-p2-lista-3-e-prova-anterior-resolvidas.md#lista-3-resolvida).
 
 ### Provas ([`provas/`](provas))
+- [Prova 2 de 2026.2 resolvida](provas/p2-2026-2-resolvida.md): esperança e variância, normal, Bernoulli/Binomial e Poisson, passo a passo.
 - A prova anterior (Unidade II) resolvida está dentro do [Guia P2](resumos/02-guia-p2-lista-3-e-prova-anterior-resolvidas.md#prova-anterior-resolvida-unidade-ii).
