@@ -12,6 +12,7 @@
 - [x] Cap. 2: fisiocracia e Adam Smith
 - [x] Cap. 3: David Ricardo (valor, renda da terra, distribuição, comércio internacional)
 - [x] Cap. 4: Karl Marx (método, modos de produção, valor, dinheiro, mais-valia)
+- [x] Alfred Marshall e Rosa Luxemburgo (apresentações de 11/12)
 
 ## Materiais
 
@@ -19,6 +20,7 @@
 | # | Material | Conteúdo |
 |---|---|---|
 | 00 | [Plano de estudos (4 semanas)](resumos/00-plano-de-estudos-smith-ricardo-marx.md) | Cronograma de 23/11 a 19/12 com páginas e questões por sessão e a tabela do fio condutor |
+| 02 | [Material completo da disciplina](resumos/02-material-completo-hpe.md) ([PDF](resumos/02-material-completo-hpe.pdf)) | A matéria inteira num só lugar: o livro do professor, os slides de aula de Ricardo e Marx, Marshall, Rosa Luxemburgo, quadros comparativos dos seis autores, dúvidas frequentes, 17 questões com respostas-modelo, exercícios resolvidos e glossário |
 | 01 | [Guia completo: Smith, Ricardo e Marx](resumos/01-guia-completo-smith-ricardo-marx.md) | O livro inteiro, capítulo por capítulo, com quadro comparativo dos autores, exercícios resolvidos dos questionários e glossário |
 
 ### Trabalhos ([`trabalhos/`](trabalhos))
