@@ -40,6 +40,7 @@
 
 ### Provas ([`provas/`](provas))
 - [Prova 1 de 2026.2 resolvida](provas/p1-2026-2-resolvida.md): Aulas 01 a 05, passo a passo, com os erros comuns
+- Prova 1 em formato de caderno, para copiar e revisar: [Q1 a-c](provas/img-p1/01-questao1-abc.png) · [Q1 d-e](provas/img-p1/02-questao1-de.png) · [Q2](provas/img-p1/03-questao2.png) · [Q3](provas/img-p1/04-questao3.png) · [Q4](provas/img-p1/05-questao4.png) · [formulário](provas/img-p1/06-formulario.png)
 - [Simulado da reposição da Prova 1](provas/p1-simulado-reposicao.md): mesma estrutura, números novos, com gabarito
 - [P2 de 2026.1 resolvida](provas/p2-2026-1-resolvida.md): prova do período anterior, usada como referência
 
