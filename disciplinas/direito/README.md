@@ -25,3 +25,4 @@
 ### Trabalhos ([`trabalhos/`](trabalhos))
 - [TCE-PB e o Processo TC 02914/2023 (Cabedelo): respostas](trabalhos/tce-pb-processo-cabedelo-respostas.md): versão final das cinco questões sobre a 2559ª Sessão do Tribunal Pleno
 - [TCE-PB: versão de pesquisa](trabalhos/tce-pb-processo-cabedelo-pesquisa.md): primeira versão, com fontes, lacunas e o quadro de decisões e multas
+- [Anteprojeto de lei: Contrato Aberto JP](trabalhos/anteprojeto-de-lei-contrato-aberto-jp.md): proposta de lei municipal de transparência em contratos, feita em grupo
